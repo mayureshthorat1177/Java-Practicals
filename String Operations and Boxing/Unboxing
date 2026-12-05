@@ -1,0 +1,69 @@
+
+public class StringBoxing {
+    public static void main(String[] args) {
+
+        // String Operations
+        String str1 = "Hello";
+        String str2 = "Java Programming";
+
+        System.out.println("String 1: " + str1);
+        System.out.println("String 2: " + str2);
+
+        // Length
+        System.out.println("Length: " + str2.length());
+
+        // Concatenation
+        System.out.println("Concatenation: " + str1.concat(str2));
+
+        // Uppercase
+        System.out.println("Uppercase: " + str2.toUpperCase());
+
+        // Lowercase
+        System.out.println("Lowercase: " + str2.toLowerCase());
+
+        // Character at index
+        System.out.println("Character at index 2: " + str2.charAt(2));
+
+        // Substring
+        System.out.println("Substring: " + str2.substring(5));
+
+        // Equals
+        System.out.println("Equals: " + str1.equals(str2));
+
+        // Replace
+        System.out.println("Replace: " + str2.replace("Java", "Python"));
+
+        // Contains
+        System.out.println("Contains Java: " + str2.contains("Java"));
+
+        // Boxing
+        int a = 100;
+
+        Integer obj = Integer.valueOf(a);
+
+        System.out.println("\nBoxing:");
+        System.out.println("Primitive value: " + a);
+        System.out.println("Wrapper object: " + obj);
+
+        // Autoboxing
+        Integer obj2 = a;
+
+        System.out.println("Autoboxing: " + obj2);
+
+        // Unboxing
+        Integer num = Integer.valueOf(200);
+
+        int b = num.intValue();
+
+        System.out.println("\nUnboxing:");
+        System.out.println("Wrapper object: " + num);
+        System.out.println("Primitive value: " + b);
+
+        // Auto Unboxing
+        Integer num2 = 300;
+
+        int c = num2;
+
+        System.out.println("Auto Unboxing: " + c);
+    }
+}
