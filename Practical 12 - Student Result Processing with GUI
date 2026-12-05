@@ -1,0 +1,159 @@
+
+import javax.swing.*;
+import java.awt.*;
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class StudentResultGUI extends JFrame {
+
+    JTextField nameField, rollField, marksField;
+    JTextArea resultArea;
+
+    StudentResultGUI() {
+
+        setTitle("Student Result Processing");
+        setSize(450, 500);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new FlowLayout());
+
+        add(new JLabel("Student Name:"));
+        nameField = new JTextField(20);
+        add(nameField);
+
+        add(new JLabel("Roll Number:"));
+        rollField = new JTextField(20);
+        add(rollField);
+
+        add(new JLabel("Enter Marks (5 subjects, comma separated):"));
+        marksField = new JTextField(25);
+        add(marksField);
+
+        JButton calculate = new JButton("Calculate Result");
+        JButton save = new JButton("Save Report");
+
+        add(calculate);
+        add(save);
+
+        resultArea = new JTextArea(12, 35);
+        resultArea.setEditable(false);
+
+        add(new JScrollPane(resultArea));
+
+        calculate.addActionListener(e -> calculateResult());
+
+        save.addActionListener(e -> saveReport());
+
+        setLocationRelativeTo(null);
+        setVisible(true);
+    }
+
+    void calculateResult() {
+
+        try {
+            String name = nameField.getText().trim();
+            String roll = rollField.getText().trim();
+
+            if (name.isEmpty() || roll.isEmpty()) {
+                throw new IllegalArgumentException(
+                    "Enter student name and roll number."
+                );
+            }
+
+            String[] marks = marksField.getText().split(",");
+
+            if (marks.length != 5) {
+                throw new IllegalArgumentException(
+                    "Enter marks for exactly 5 subjects."
+                );
+            }
+
+            int total = 0;
+
+            for (String m : marks) {
+                int mark = Integer.parseInt(m.trim());
+
+                if (mark < 0 || mark > 100) {
+                    throw new IllegalArgumentException(
+                        "Marks must be between 0 and 100."
+                    );
+                }
+
+                total += mark;
+            }
+
+            double percentage = total / 5.0;
+            double cgpa = percentage / 9.5;
+
+            String grade;
+
+            if (percentage >= 90) {
+                grade = "A+";
+            } else if (percentage >= 80) {
+                grade = "A";
+            } else if (percentage >= 70) {
+                grade = "B";
+            } else if (percentage >= 60) {
+                grade = "C";
+            } else if (percentage >= 40) {
+                grade = "D";
+            } else {
+                grade = "Fail";
+            }
+
+            // Display report
+            resultArea.setText(
+                "===== STUDENT REPORT CARD =====\n\n" +
+                "Name: " + name + "\n" +
+                "Roll Number: " + roll + "\n" +
+                "Total Marks: " + total + "/500\n" +
+                "Percentage: " + percentage + "%\n" +
+                "Grade: " + grade + "\n" +
+                "CGPA: " + String.format("%.2f", cgpa) + "\n"
+            );
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(
+                this, "Please enter valid numeric marks."
+            );
+
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(
+                this, e.getMessage()
+            );
+        }
+    }
+
+    void saveReport() {
+
+        if (resultArea.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(
+                this, "Calculate result first!"
+            );
+            return;
+        }
+
+        try {
+            FileWriter fw = new FileWriter("ReportCard.txt");
+
+            fw.write(resultArea.getText());
+
+            fw.close();
+
+            JOptionPane.showMessageDialog(
+                this, "Report Saved Successfully!"
+            );
+
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(
+                this, "Error saving file!"
+            );
+        }
+    }
+
+    public static void main(String[] args) {
+
+        SwingUtilities.invokeLater(() -> {
+            new StudentResultGUI();
+        });
+    }
+}
