@@ -1,0 +1,64 @@
+
+import java.io.*;
+
+public class FileIO {
+    public static void main(String[] args) {
+
+        try {
+            // Creating a file
+            File file = new File("student.txt");
+
+            if (file.createNewFile()) {
+                System.out.println("File Created Successfully!");
+            } else {
+                System.out.println("File Already Exists!");
+            }
+
+            // Writing into file
+            FileWriter fw = new FileWriter(file);
+
+            fw.write("Welcome to Java File Handling.\n");
+            fw.write("This is a practical program.\n");
+            fw.write("File Input and Output Operations.");
+
+            fw.close();
+
+            System.out.println("Data Written Successfully!");
+
+            // Reading from file
+            FileReader fr = new FileReader(file);
+            BufferedReader br = new BufferedReader(fr);
+
+            String line;
+
+            System.out.println("\nFile Contents:");
+
+            while ((line = br.readLine()) != null) {
+                System.out.println(line);
+            }
+
+            br.close();
+
+            // Appending data
+            FileWriter append = new FileWriter(file, true);
+
+            append.write("\nNew Data Added.");
+            append.close();
+
+            System.out.println("\nData Appended Successfully!");
+
+            // File Information
+            System.out.println("\nFile Information:");
+
+            System.out.println("File Name: " + file.getName());
+            System.out.println("File Path: " + file.getAbsolutePath());
+            System.out.println("File Size: " + file.length() + " bytes");
+            System.out.println("File Exists: " + file.exists());
+            System.out.println("Readable: " + file.canRead());
+            System.out.println("Writable: " + file.canWrite());
+
+        } catch (IOException e) {
+            System.out.println("File Error: " + e.getMessage());
+        }
+    }
+}
