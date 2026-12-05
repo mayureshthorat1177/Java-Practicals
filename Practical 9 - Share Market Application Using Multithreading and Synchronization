@@ -1,0 +1,74 @@
+
+class ShareMarket {
+
+    int availableShares = 100;
+
+    // Synchronized method
+    synchronized void purchase(String buyer, int quantity) {
+
+        System.out.println(buyer + " wants to buy "
+                + quantity + " shares.");
+
+        if (quantity <= 0) {
+            System.out.println("Invalid quantity!");
+        } else if (quantity <= availableShares) {
+
+            availableShares = availableShares - quantity;
+
+            System.out.println(buyer + " purchased "
+                    + quantity + " shares.");
+
+            System.out.println("Remaining Shares: "
+                    + availableShares);
+
+        } else {
+            System.out.println("Not enough shares available for "
+                    + buyer);
+        }
+    }
+}
+
+class Buyer extends Thread {
+
+    ShareMarket market;
+    int quantity;
+
+    Buyer(ShareMarket market, String name, int quantity) {
+        super(name);
+        this.market = market;
+        this.quantity = quantity;
+    }
+
+    public void run() {
+        market.purchase(getName(), quantity);
+    }
+}
+
+public class ShareMarket {
+    public static void main(String[] args) {
+
+        ShareMarket market = new ShareMarket();
+
+        Buyer b1 = new Buyer(market, "Buyer 1", 40);
+        Buyer b2 = new Buyer(market, "Buyer 2", 50);
+        Buyer b3 = new Buyer(market, "Buyer 3", 30);
+
+        // Starting multiple threads
+        b1.start();
+        b2.start();
+        b3.start();
+
+        try {
+            b1.join();
+            b2.join();
+            b3.join();
+
+        } catch (InterruptedException e) {
+            System.out.println(e);
+            Thread.currentThread().interrupt();
+        }
+
+        System.out.println("\nFinal Available Shares: "
+                + market.availableShares);
+    }
+}
