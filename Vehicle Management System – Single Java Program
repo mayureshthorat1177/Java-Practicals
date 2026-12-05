@@ -1,0 +1,171 @@
+
+import java.util.Scanner;
+
+// Base Class
+abstract class Vehicle {
+    String brand;
+    String model;
+    int year;
+
+    Vehicle(String brand, String model, int year) {
+        this.brand = brand;
+        this.model = model;
+        this.year = year;
+    }
+
+    abstract void displayDetails();
+}
+
+// Car Class
+class Car extends Vehicle {
+    int seats;
+
+    Car(String brand, String model, int year, int seats) {
+        super(brand, model, year);
+        this.seats = seats;
+    }
+
+    @Override
+    void displayDetails() {
+        System.out.println("\n--- CAR DETAILS ---");
+        System.out.println("Brand: " + brand);
+        System.out.println("Model: " + model);
+        System.out.println("Year: " + year);
+        System.out.println("Seats: " + seats);
+    }
+}
+
+// Bike Class
+class Bike extends Vehicle {
+    boolean hasGear;
+
+    Bike(String brand, String model, int year, boolean hasGear) {
+        super(brand, model, year);
+        this.hasGear = hasGear;
+    }
+
+    @Override
+    void displayDetails() {
+        System.out.println("\n--- BIKE DETAILS ---");
+        System.out.println("Brand: " + brand);
+        System.out.println("Model: " + model);
+        System.out.println("Year: " + year);
+        System.out.println("Has Gear: " + hasGear);
+    }
+}
+
+// Truck Class
+class Truck extends Vehicle {
+    double capacity;
+
+    Truck(String brand, String model, int year, double capacity) {
+        super(brand, model, year);
+        this.capacity = capacity;
+    }
+
+    @Override
+    void displayDetails() {
+        System.out.println("\n--- TRUCK DETAILS ---");
+        System.out.println("Brand: " + brand);
+        System.out.println("Model: " + model);
+        System.out.println("Year: " + year);
+        System.out.println("Capacity: " + capacity + " tons");
+    }
+}
+
+// Main Class
+public class VehicleManagement {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        Vehicle v;
+
+        int choice;
+
+        do {
+            System.out.println("\n===== VEHICLE MANAGEMENT SYSTEM =====");
+            System.out.println("1. Car");
+            System.out.println("2. Bike");
+            System.out.println("3. Truck");
+            System.out.println("0. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    sc.nextLine();
+
+                    System.out.print("Enter brand: ");
+                    String carBrand = sc.nextLine();
+
+                    System.out.print("Enter model: ");
+                    String carModel = sc.nextLine();
+
+                    System.out.print("Enter year: ");
+                    int carYear = sc.nextInt();
+
+                    System.out.print("Enter number of seats: ");
+                    int seats = sc.nextInt();
+
+                    v = new Car(carBrand, carModel, carYear, seats);
+
+                    v.displayDetails();
+                    break;
+
+                case 2:
+                    sc.nextLine();
+
+                    System.out.print("Enter brand: ");
+                    String bikeBrand = sc.nextLine();
+
+                    System.out.print("Enter model: ");
+                    String bikeModel = sc.nextLine();
+
+                    System.out.print("Enter year: ");
+                    int bikeYear = sc.nextInt();
+
+                    System.out.print("Has gear? (true/false): ");
+                    boolean gear = sc.nextBoolean();
+
+                    v = new Bike(bikeBrand, bikeModel, bikeYear, gear);
+
+                    v.displayDetails();
+                    break;
+
+                case 3:
+                    sc.nextLine();
+
+                    System.out.print("Enter brand: ");
+                    String truckBrand = sc.nextLine();
+
+                    System.out.print("Enter model: ");
+                    String truckModel = sc.nextLine();
+
+                    System.out.print("Enter year: ");
+                    int truckYear = sc.nextInt();
+
+                    System.out.print("Enter capacity in tons: ");
+                    double capacity = sc.nextDouble();
+
+                    v = new Truck(truckBrand, truckModel,
+                                  truckYear, capacity);
+
+                    v.displayDetails();
+                    break;
+
+                case 0:
+                    System.out.println("Exiting Vehicle Management System.");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 0);
+
+        sc.close();
+    }
+}
