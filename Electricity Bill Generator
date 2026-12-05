@@ -1,0 +1,77 @@
+
+import java.util.Scanner;
+
+interface Electricity {
+    double calculateBill(int units);
+}
+
+class Domestic implements Electricity {
+
+    public double calculateBill(int units) {
+        if (units <= 100) {
+            return units * 1.5;
+        } else if (units <= 300) {
+            return (100 * 1.5) + (units - 100) * 2.5;
+        } else {
+            return (100 * 1.5) + (200 * 2.5)
+                    + (units - 300) * 4;
+        }
+    }
+}
+
+class Commercial implements Electricity {
+
+    public double calculateBill(int units) {
+        if (units <= 100) {
+            return units * 3;
+        } else if (units <= 300) {
+            return (100 * 3) + (units - 100) * 4.5;
+        } else {
+            return (100 * 3) + (200 * 4.5)
+                    + (units - 300) * 6;
+        }
+    }
+}
+
+public class ElectricityBill {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("1. Domestic Customer");
+        System.out.println("2. Commercial Customer");
+
+        System.out.print("Enter customer type: ");
+        int choice = sc.nextInt();
+
+        System.out.print("Enter electricity units: ");
+        int units = sc.nextInt();
+
+        try {
+            if (units < 0) {
+                throw new Exception("Units cannot be negative!");
+            }
+
+            Electricity e;
+
+            if (choice == 1) {
+                e = new Domestic();
+            } else if (choice == 2) {
+                e = new Commercial();
+            } else {
+                throw new Exception("Invalid customer type!");
+            }
+
+            double bill = e.calculateBill(units);
+
+            System.out.println("\n===== ELECTRICITY BILL =====");
+            System.out.println("Units Consumed: " + units);
+            System.out.println("Total Bill: Rs. " + bill);
+
+        } catch (Exception ex) {
+            System.out.println("Error: " + ex.getMessage());
+        }
+
+        sc.close();
+    }
+}
